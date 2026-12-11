@@ -1,0 +1,14 @@
+SubjectID,Period,Variable,Raw_value,Issue_type,Action,Justification
+A302-02,1,Sex,m,Inconsistent code,Recoded to 'M',Rule 2
+A302-03,1,Treatment,Bronchavel,Treatment disagrees with Sequence/Period,Set to Placebo,"Rule 3: sequence BA, period 1"
+A302-05,2,Age,93,Mismatch between periods,Replaced with Period 1 value (39); query to site,Rule 4
+A302-07,2,PEF_post,(blank),Missing value,Left missing,Rule 7: per-period summaries only
+A302-09,1,Period_start/Period_end,2026-02-25 / 2026-01-28,End before start,Swapped the two dates,Rule 5: swapped pair is exactly 28 days apart
+A302-11,2,PEF_post,6.6,Impossible value,Set to missing; query to site,"Rule 5: could be 66, 660 or 6.6 L/s (=396 L/min) - ambiguous"
+A302-12,2,Treatment,bronchavel,Inconsistent code,Recoded to 'Bronchavel',Rule 2
+A302-13,1,(whole row),identical copy of earlier row,Exact duplicate,Removed second copy,Rule 1: each participant has exactly two rows
+A302-14,2,Rescue_puffs_day,-2.0,Impossible value (negative),Set to missing; query to site,"Rule 5: sign error or typo, not unambiguous"
+A302-16,1 & 2,Washout_days,4,Washout < 10 days,Kept for per-period summaries; excluded from within-participant set,Rule 6
+A302-18,1,PEF_pre,2630.0,Out of range (extra digit),Corrected to 263,Rule 5: matches this participant's other PEF values (~275)
+A302-19,1,Sequence,A-B,Inconsistent code,Recoded to 'AB',Rule 2
+A302-22,2,Sex,M,Mismatch between periods,Replaced with Period 1 value (F); query to site,Rule 4
